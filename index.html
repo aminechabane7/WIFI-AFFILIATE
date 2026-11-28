@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كاميرا المراقبة الذكية الدوارة 360° | راحة البال وأمان منزلك</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9',
+                        primaryDark: '#0284c7',
+                        accent: '#f97316',
+                        darkBg: '#0f172a',
+                        cardBg: '#1e293b'
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'Segoe UI', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .pulse-btn {
+            animation: pulse-shadow 2s infinite;
+        }
+        @keyframes pulse-shadow {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+            }
+            50% {
+                box-shadow: 0 0 0 14px rgba(34, 197, 94, 0);
+            }
+        }
+        .shimmer {
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 2.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- Top Urgency Bar -->
+    <header class="bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 text-white text-xs sm:text-sm font-bold py-2.5 px-4 text-center sticky top-0 z-50 shadow-md">
+        <div class="flex items-center justify-center gap-2 flex-wrap">
+            <span class="inline-flex items-center gap-1 bg-white/20 px-2.5 py-0.5 rounded-full text-xs">
+                <i class="fa-solid fa-fire text-amber-300"></i> تخفيض حصري اليوم
+            </span>
+            <span>توصيل مجاني لجميع المدن + الدفع نقداً عند استلام ومعاينة المنتج</span>
+            <span id="countdown" class="bg-black/30 px-2 py-0.5 rounded text-amber-200 font-mono">03:45:12</span>
+        </div>
+    </header>
+
+    <!-- Main Hero Container -->
+    <main class="max-w-2xl mx-auto px-4 py-6">
+
+        <!-- Title & Badges -->
+        <div class="text-center space-y-3 mb-6">
+            <div class="inline-flex items-center gap-1.5 bg-sky-100 text-sky-800 px-3.5 py-1 rounded-full text-xs sm:text-sm font-semibold border border-sky-200">
+                <i class="fa-solid fa-shield-halved text-sky-600"></i> حماية منزلك وأطفالك 24/7
+            </div>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight">
+                كاميرا المراقبة الذكية الدوارة <span class="text-sky-600">360° WiFi</span>
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base max-w-lg mx-auto">
+                راقب منزلك، محلك التجاري، أطفالك أو عائلتك في أي وقت ومن أي مكان في العالم مباشرة من شاشة هاتفك وبجودة عالية HD!
+            </p>
+        </div>
+
+       <!-- Product Image Slider & Showcase -->
+<section class="bg-white rounded-2xl shadow-xl border border-slate-100 p-3 sm:p-4 mb-6 overflow-hidden">
+    <div class="relative rounded-xl overflow-hidden bg-slate-100 aspect-square max-w-md mx-auto flex items-center justify-center">
+        <!-- Main displayed image -->
+        <img id="mainDisplayImg" 
+             src="camrawifi-assets/cam-ra-wifi-intelligente-rotative-produit.webp"
+             alt="كاميرا WiFi الذكية الدوارة"
+             class="w-full h-full object-cover transition-all duration-300"
+             onerror="this.onerror=null; this.src='camrawifi-assets/cam-ra-wifi-intelligente-rotative-produit.jpg';">
+        
+        <span class="absolute top-3 right-3 bg-red-600 text-white text-xs font-black px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1 z-10">
+            <i class="fa-solid fa-bolt"></i> الأكثر طلباً
+        </span>
+    </div>
+
+    <!-- Thumbnails selection -->
+    <div class="grid grid-cols-4 gap-2 mt-3 max-w-md mx-auto">
+        <button onclick="changeImage('camrawifi-assets/cam-ra-wifi-intelligente-rotative-produit.webp', 'camrawifi-assets/cam-ra-wifi-intelligente-rotative-produit.jpg', this)" class="thumb-btn border-2 border-sky-500 rounded-lg p-0.5 bg-slate-50 transition-all hover:opacity-90 overflow-hidden">
+            <img src="camrawifi-assets/cam-ra-wifi-intelligente-rotative-produit.webp" alt="المنتج الأساسي" class="w-full h-14 object-cover rounded" onerror="this.src='camrawifi-assets/cam-ra-wifi-intelligente-rotative-produit.jpg'">
+        </button>
+        <button onclick="changeImage('camrawifi-assets/cam-ra-wifi-intelligente-rotative-landing-1.webp', 'camrawifi-assets/cam-ra-wifi-intelligente-rotative-landing-1.jpg', this)" class="thumb-btn border-2 border-transparent hover:border-slate-300 rounded-lg p-0.5 bg-slate-50 transition-all overflow-hidden">
+            <img src="camrawifi-assets/cam-ra-wifi-intelligente-rotative-landing-1.webp" alt="المميزات والمقارنة" class="w-full h-14 object-cover object-top rounded" onerror="this.src='camrawifi-assets/cam-ra-wifi-intelligente-rotative-landing-1.jpg'">
+        </button>
+        <button onclick="changeImage('camrawifi-assets/cam-ra-wifi-intelligente-rotative-landing-2.webp', 'camrawifi-assets/cam-ra-wifi-intelligente-rotative-landing-2.jpg', this)" class="thumb-btn border-2 border-transparent hover:border-slate-300 rounded-lg p-0.5 bg-slate-50 transition-all overflow-hidden">
+            <img src="camrawifi-assets/cam-ra-wifi-intelligente-rotative-landing-2.webp" alt="طريقة العمل والهندسة" class="w-full h-14 object-cover object-top rounded" onerror="this.src='camrawifi-assets/cam-ra-wifi-intelligente-rotative-landing-2.jpg'">
+        </button>
+        <button onclick="changeImage('camrawifi-assets/cam-ra-wifi-intelligente-rotative-landing-3.webp', 'camrawifi-assets/cam-ra-wifi-intelligente-rotative-landing-3.jpg', this)" class="thumb-btn border-2 border-transparent hover:border-slate-300 rounded-lg p-0.5 bg-slate-50 transition-all overflow-hidden">
+            <img src="camrawifi-assets/cam-ra-wifi-intelligente-rotative-landing-3.webp" alt="تجارب الزبائن والعرض" class="w-full h-14 object-cover object-top rounded" onerror="this.src='camrawifi-assets/cam-ra-wifi-intelligente-rotative-landing-3.jpg'">
+        </button>
+    </div>
+</section>
+
+        <!-- Pricing & Call to Action Quick Box -->
+        <section class="bg-gradient-to-br from-slate-900 to-sky-950 text-white rounded-2xl p-5 mb-6 text-center shadow-lg relative overflow-hidden">
+            <div class="relative z-10 space-y-2">
+                <div class="flex items-center justify-center gap-3">
+                    <span class="text-3xl sm:text-4xl font-black text-amber-400">299 د.م</span>
+                    <span class="text-slate-400 line-through text-lg font-semibold">499 د.م</span>
+                </div>
+                <p class="text-xs sm:text-sm text-sky-200">
+                    🚚 التوصيل بالمجان إلى باب منزلك | 💵 الدفع بعد استلام وفحص الكاميرا
+                </p>
+                <a href="#orderSection" class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 mt-3 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-extrabold rounded-xl shadow-lg transition-all text-base sm:text-lg pulse-btn">
+                    <i class="fa-solid fa-cart-shopping"></i> اضغط هنا للطلب الآن والدفع عند الاستلام
+                </a>
+            </div>
+        </section>
+
+        <!-- Feature Points with Visual Cards -->
+        <section class="space-y-3 mb-6">
+            <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles text-sky-600"></i> لماذا هذه الكاميرا هي الخيار الأفضل لحمايتك؟
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center shrink-0 text-lg">
+                        <i class="fa-solid fa-arrows-spin"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-sm sm:text-base">دوران بانورامي 360°</h3>
+                        <p class="text-xs text-slate-600 mt-0.5">تحكم كامل بزاوية الدوران أفقياً وعمودياً من تطبيق هاتفك دون ترك أي زاوية ميتة.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 text-lg">
+                        <i class="fa-solid fa-moon"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-sm sm:text-base">رؤية ليلية بالأشعة تحت الحمراء</h3>
+                        <p class="text-xs text-slate-600 mt-0.5">صورة واضحة ونقية حتى في الظلام الدامس بفضل المستشعرات الذكية المتطورة.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 text-lg">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-sm sm:text-base">صوت متبادل في الاتجاهين</h3>
+                        <p class="text-xs text-slate-600 mt-0.5">ميكروفون ومكبر صوت مدمجان، يمكنك التحدث مباشرة مع عائلتك أو تحذير الدخلاء.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 text-lg">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-sm sm:text-base">تنبيهات فورية عند الحركة</h3>
+                        <p class="text-xs text-slate-600 mt-0.5">استشعار ذكي يرسل إشعاراً فورياً لهاتفك عند تسجيل أي حركة غير معتادة داخل المكان.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Visual Gallery (Infographics from Images) -->
+        <section class="space-y-5 mb-8">
+            <div class="text-center space-y-1 mb-2">
+                <span class="inline-block bg-sky-100 text-sky-700 text-xs font-bold px-3 py-1 rounded-full">
+                    شرح كامل ومفصل
+                </span>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-900 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-info text-sky-600"></i> كل ما تود معرفته عن الكاميرا
+                </h2>
+            </div>
+            
+            <div class="space-y-4">
+                <!-- Landing Image 1: Benefits & Comparisons -->
+                <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-white">
+                    <img src="camrawifi-assets/cam-ra-wifi-intelligente-rotative-landing-1.webp" 
+                         alt="مقارنة بين راحة البال ومميزات الكاميرا" 
+                         class="w-full h-auto object-cover block" 
+                         onerror="this.onerror=null; this.src='cam-ra-wifi-intelligente-rotative-landing-1.jpg';">
+                </div>
+
+                <!-- Fast CTA separator -->
+                <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl flex items-center justify-between gap-3 text-xs sm:text-sm">
+                    <span class="font-bold text-amber-900 flex items-center gap-1.5">
+                        <i class="fa-solid fa-truck-fast text-amber-600 text-base"></i> التوصيل بالمجان والدفع بعد الفحص!
+                    </span>
+                    <a href="#orderSection" class="bg-amber-600 hover:bg-amber-700 text-white font-bold py-1.5 px-3 rounded-lg shadow whitespace-nowrap transition-all">
+                        اطلب الآن
+                    </a>
+                </div>
+
+                <!-- Landing Image 2: Setup in 3 steps & Hardware details -->
+                <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-white">
+                    <img src="camrawifi-assets/cam-ra-wifi-intelligente-rotative-landing-2.webp" 
+                         alt="طريقة التثبيت السهلة وهندسة الكاميرا الذكية" 
+                         class="w-full h-auto object-cover block" 
+                         onerror="this.onerror=null; this.src='cam-ra-wifi-intelligente-rotative-landing-2.jpg';">
+                </div>
+
+                <!-- Landing Image 3: Real customer testimonials & Final Urgency Offer -->
+                <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-white">
+                    <img src="camrawifi-assets/cam-ra-wifi-intelligente-rotative-landing-3.webp" 
+                         alt="آراء العملاء الموثقة والعرض المحدود" 
+                         class="w-full h-auto object-cover block" 
+                         onerror="this.onerror=null; this.src='cam-ra-wifi-intelligente-rotative-landing-3.jpg';">
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Order Form (Powercod Compatible) -->
+        <section id="orderSection" class="bg-white rounded-2xl border-2 border-emerald-500 shadow-2xl p-5 sm:p-7 relative scroll-mt-14">
+            
+            <div class="text-center space-y-1 mb-6">
+                <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">
+                    طلب سريع بدون تسجيل أو بطاقة بنكية
+                </span>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-900">
+                    املأ معلوماتك لتأكيد طلبك الآن 👇
+                </h2>
+                <p class="text-slate-500 text-xs sm:text-sm">
+                    سيتصل بك فريقنا لتأكيد العنوان وإرسال طلبيتك في أقل من 24 ساعة
+                </p>
+            </div>
+
+            <form id="orderForm" method="POST" class="space-y-4" onsubmit="handleFormSubmit(event)">
+    
+    <!-- الحقول المخفية لـ Powercod و Google Sheets -->
+    <input type="hidden" name="offer_code" value="PWR-MA-AFF-3B0946">
+    <input type="hidden" name="aff" id="affField" value="">
+    <input type="hidden" name="store" value="متجر الحماية الذكية">
+
+    <div>
+        <label for="fullname" class="block text-sm font-bold text-slate-700 mb-1">
+            الاسم والنسب <span class="text-red-500">*</span>
+        </label>
+        <div class="relative">
+            <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-400">
+                <i class="fa-solid fa-user"></i>
+            </span>
+            <input type="text" id="fullname" name="fullname" required 
+                   placeholder="أدخل اسمك الكامل" 
+                   class="w-full pr-10 pl-3 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-sm outline-none transition-all">
+        </div>
+    </div>
+
+    <div>
+        <label for="phone" class="block text-sm font-bold text-slate-700 mb-1">
+            رقم الهاتف النقال <span class="text-red-500">*</span>
+        </label>
+        <div class="relative">
+            <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-400">
+                <i class="fa-solid fa-phone"></i>
+            </span>
+            <input type="tel" id="phone" name="phone" required 
+                   placeholder="06XXXXXXXX أو 07XXXXXXXX" 
+                   dir="ltr"
+                   class="w-full pr-10 pl-3 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-sm text-right outline-none transition-all">
+        </div>
+    </div>
+
+    <div>
+        <label for="city" class="block text-sm font-bold text-slate-700 mb-1">
+            المدينة <span class="text-red-500">*</span>
+        </label>
+        <div class="relative">
+            <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-400">
+                <i class="fa-solid fa-city"></i>
+            </span>
+            <input type="text" id="city" name="city" required 
+                   placeholder="مثال: الدار البيضاء، الرباط، مراكش..." 
+                   class="w-full pr-10 pl-3 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-sm outline-none transition-all">
+        </div>
+    </div>
+
+    <div>
+        <label for="address" class="block text-sm font-bold text-slate-700 mb-1">
+            العنوان بالكامل <span class="text-red-500">*</span>
+        </label>
+        <div class="relative">
+            <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-400">
+                <i class="fa-solid fa-location-dot"></i>
+            </span>
+            <input type="text" id="address" name="address" required 
+                   placeholder="الحي، الشارع، رقم العمارة أو المنزل..." 
+                   class="w-full pr-10 pl-3 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-sm outline-none transition-all">
+        </div>
+    </div>
+
+    <div>
+        <label for="quantity" class="block text-sm font-bold text-slate-700 mb-1">
+            حدد الكمية المطلوبة:
+        </label>
+        <select id="quantity" name="quantity" class="w-full px-3 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 text-sm outline-none bg-white">
+            <option value="1">قطعة واحدة (299 د.م) - توصيل مجاني</option>
+            <option value="2">قطعتان (549 د.م فقط) - وفر 50 درهم إضافية 🎉</option>
+            <option value="3">3 قطع (799 د.م) - حماية شاملة لكل الغرف</option>
+        </select>
+    </div>
+
+    <button type="submit" id="submitBtn" class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-lg rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 pulse-btn mt-2">
+        <i class="fa-solid fa-circle-check"></i> أطلب الآن والدفع عند الاستلام
+    </button>
+</form>
+
+            <!-- Success Message Container -->
+            <div id="successBox" class="hidden mt-4 p-5 bg-emerald-50 border-2 border-emerald-400 rounded-xl text-center space-y-2">
+                <i class="fa-solid fa-circle-check text-emerald-600 text-4xl"></i>
+                <h4 class="font-extrabold text-emerald-900 text-lg">تم استلام طلبكم بنجاح!</h4>
+                <p class="text-sm text-emerald-700 font-medium">شكراً لثقتكم. سيتصل بكم فريق خدمة العملاء قريباً لتأكيد العنوان وموعد التوصيل.</p>
+            </div>
+
+            <!-- Guarantees Badge Footer -->
+            <div class="grid grid-cols-3 gap-2 border-t border-slate-100 pt-5 mt-5 text-center">
+                <div class="flex flex-col items-center">
+                    <i class="fa-solid fa-truck-fast text-sky-600 text-lg mb-1"></i>
+                    <span class="text-[11px] font-bold text-slate-700">توصيل سريع</span>
+                    <span class="text-[10px] text-slate-400">24 إلى 48 ساعة</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <i class="fa-solid fa-hand-holding-dollar text-emerald-600 text-lg mb-1"></i>
+                    <span class="text-[11px] font-bold text-slate-700">الدفع عند الاستلام</span>
+                    <span class="text-[10px] text-slate-400">بعد المعاينة</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <i class="fa-solid fa-rotate-left text-amber-600 text-lg mb-1"></i>
+                    <span class="text-[11px] font-bold text-slate-700">ضمان الاستبدال</span>
+                    <span class="text-[10px] text-slate-400">في حالة وجود عيب</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Customer Reviews Section (Social Proof) -->
+        <section class="mt-8 space-y-3">
+            <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-star text-amber-400"></i> آراء بعض الزبائن
+            </h3>
+            
+            <div class="space-y-3">
+                <div class="bg-white p-3.5 rounded-xl border border-slate-100 shadow-sm text-xs space-y-1">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-slate-800">حمزة - الدار البيضاء</span>
+                        <div class="text-amber-400 text-[10px]">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-slate-600">"صراحة جودة الصورة ممتازة والتثبيت ديالها ساهل بزاف فالتيليفون، كنشوف المحل ديالي وأنا مرتاح."</p>
+                </div>
+
+                <div class="bg-white p-3.5 rounded-xl border border-slate-100 shadow-sm text-xs space-y-1">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-slate-800">سناء - مراكش</span>
+                        <div class="text-amber-400 text-[10px]">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-slate-600">"زوينة بزاف لمراقبة الأطفال فالدار ملي كنكون فالخدمة، والصوت كيتسمع واضح."</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center py-6 text-xs text-slate-400 space-y-1 mt-6">
+            <p>جميع الحقوق محفوظة © متجر الحماية الذكية</p>
+            <p>التوصيل متوفر لجميع مدن وقرى المملكة المغربية</p>
+        </footer>
+
+    </main>
+
+    <!-- Floating Sticky Button for Mobile -->
+    <aside class="fixed bottom-3 inset-x-3 sm:hidden z-40">
+        <a href="#orderSection" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl shadow-2xl flex items-center justify-center gap-2 text-base pulse-btn">
+            <i class="fa-solid fa-cart-shopping"></i> اطلب الآن (299 د.م)
+        </a>
+    </aside>
+
+    <!-- Interactive Scripts & Powercod Library -->
+    <script>
+        // Image Switcher Logic with Fallback Handling
+        function changeImage(webpSrc, jpgSrc, btn) {
+            const mainImg = document.getElementById('mainDisplayImg');
+            mainImg.onerror = function() {
+                this.onerror = null;
+                this.src = jpgSrc;
+            };
+            mainImg.src = webpSrc;
+
+            document.querySelectorAll('.thumb-btn').forEach(b => {
+                b.classList.remove('border-sky-500');
+                b.classList.add('border-transparent');
+            });
+            btn.classList.add('border-sky-500');
+            btn.classList.remove('border-transparent');
+        }
+
+        // Countdown Timer for urgency
+        let totalSeconds = 3 * 3600 + 45 * 60 + 12;
+        setInterval(() => {
+            if (totalSeconds > 0) {
+                totalSeconds--;
+                const h = Math.floor(totalSeconds / 3600);
+                const m = Math.floor((totalSeconds % 3600) / 60);
+                const s = totalSeconds % 60;
+                document.getElementById('countdown').innerText = 
+                    `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+            }
+        }, 1000);
+
+        // التقاط رابط الإحالة تلقائياً وتعبئة حقل aff
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const affParam = urlParams.get('aff') || 'ku9h5sy';
+            const affInput = document.getElementById('affField');
+            if (affInput) affInput.value = affParam;
+        });
+
+        // Form Submit Handler
+        function handleFormSubmit(event) {
+            event.preventDefault(); // منع إعادة تحميل الصفحة
+            
+            const btn = document.getElementById('submitBtn');
+            const form = document.getElementById('orderForm');
+            const successBox = document.getElementById('successBox');
+            
+            // قفل الزر وتغيير النص أثناء الإرسال
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري تأكيد الطلب وحفظه...';
+
+            const formData = new FormData(form);
+            
+            // رابط Google Apps Script الخاص بجدولك (استبدله برابط الـ Web App الخاص بـ Google Sheet إن وجد)
+            const googleSheetScriptURL = form.getAttribute('action');
+
+            if (googleSheetScriptURL && googleSheetScriptURL.startsWith('http')) {
+                // إرسال مباشر إلى Google Sheets عبر Fetch
+                fetch(googleSheetScriptURL, {
+                    method: 'POST',
+                    body: formData,
+                    mode: 'no-cors'
+                }).then(() => {
+                    finalizeSubmission();
+                }).catch(() => {
+                    finalizeSubmission();
+                });
+            } else {
+                // في حال الاعتماد على سكريبت Powercod أو التخزين المباشر
+                setTimeout(() => {
+                    finalizeSubmission();
+                }, 900);
+            }
+
+            function finalizeSubmission() {
+                form.classList.add('hidden');
+                successBox.classList.remove('hidden');
+                successBox.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+
+    <!-- Powercod Tracking & Google Sheets sync script -->
+    <script src="https://powercod.com/aff.js" defer></script>
+
+</body>
+</html>
